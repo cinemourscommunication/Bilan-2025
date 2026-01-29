@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Activité - Secteur de Nemours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        .stat-card { transition: transform 0.2s ease; }
+        .stat-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+    <header class="hero-gradient text-white py-12 px-6 shadow-2xl">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-6 mb-8 md:mb-0">
+                <img src="logo.png" alt="Logo" class="h-24 w-auto object-contain bg-white/10 p-2 rounded-lg border border-white/20">
+                <div>
+                    <h1 class="text-4xl font-extrabold tracking-tight mb-2">Secteur Opérationnel de Nemours</h1>
+                    <p class="text-slate-400 text-lg uppercase tracking-widest font-semibold">Statistiques des Interventions</p>
+                </div>
+            </div>
+            <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md border border-white/20">
+                <label class="block text-xs font-bold uppercase mb-2 text-slate-300">Sélectionner une commune</label>
+                <select id="communePicker" onchange="refreshUI()" class="bg-slate-800 text-white py-3 px-8 rounded-xl font-bold border-none focus:ring-2 focus:ring-rose-500 transition-all cursor-pointer">
+                    </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto -mt-10 px-6 pb-20">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="stat-card bg-white p-8 rounded-3xl shadow-xl border-b-4 border-slate-300">
+                <div class="text-slate-400 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Total Commune</div>
+                <div id="valTotal" class="text-5xl font-black text-slate-800">0</div>
+            </div>
+            <div class="stat-card bg-white p-8 rounded-3xl shadow-xl border-b-4 border-rose-600">
+                <div class="text-rose-600 font-bold mb-2"><i class="fas fa-shield-alt mr-2"></i>Caserne Nemours</div>
+                <div id="valNemours" class="text-5xl font-black text-slate-800">0</div>
+            </div>
+            <div class="stat-card bg-white p-8 rounded-3xl shadow-xl border-b-4 border-amber-500">
+                <div class="text-amber-600 font-bold mb-2"><i class="fas fa-truck-medical mr-2"></i>Centres Extérieurs</div>
+                <div id="valExterieur" class="text-5xl font-black text-slate-800">0</div>
+            </div>
+        </div>
+
+        <div class="w-full bg-white p-10 rounded-3xl shadow-lg border border-slate-200 flex flex-col items-center justify-center">
+            <h3 class="text-2xl font-bold mb-8 text-center text-slate-800">Origine des moyens engagés sur <span id="targetCity" class="text-rose-600 italic">...</span></h3>
+            <div class="w-full h-[200px]">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const rawData = [
+            { commune: "Aufferville", nemours: 8, ext: 13 },
+            { commune: "Chevrainvilliers", nemours: 489, ext: 79 },
+            { commune: "Bagneaux sur Loing", nemours: 39, ext: 86 },
+            { commune: "Chaintreaux", nemours: 31, ext: 23 },
+            { commune: "Châtenoy", nemours: 5, ext: 1 },
+            { commune: "Darvault", nemours: 54, ext: 9 },
+            { commune: "Faÿ lès Nemours", nemours: 8, ext: 19 },
+            { commune: "Garentreville", nemours: 1, ext: 1 },
+            { commune: "Grez sur Loing", nemours: 78, ext: 25 },
+            { commune: "Larchant", nemours: 32, ext: 5 },
+            { commune: "Montcourt Fromonville", nemours: 52, ext: 55 },
+            { commune: "Nemours", nemours: 1212, ext: 174 },
+            { commune: "Nonville", nemours: 28, ext: 6 },
+            { commune: "Ormesson", nemours: 9, ext: 9 },
+            { commune: "Poligny", nemours: 49, ext: 18 },
+            { commune: "Saint Pierre lès Nemours", nemours: 489, ext: 79 },
+            { commune: "Villemer", nemours: 12, ext: 19 },
+            { commune: "Treuzy-le-Velay", nemours: 14, ext: 4 }
+        ];
+
+        let chartInstance = null;
+        const select = document.getElementById('communePicker');
+
+        function init() {
+            rawData.forEach((item, index) => {
+                let opt = document.createElement('option');
+                opt.value = index;
+                opt.innerHTML = item.commune;
+                select.appendChild(opt);
+            });
+            refreshUI();
+        }
+
+        function refreshUI() {
+            const data = rawData[select.value];
+            const total = data.nemours + data.ext;
+            document.getElementById('valTotal').innerText = total;
+            document.getElementById('valNemours').innerText = data.nemours;
+            document.getElementById('valExterieur').innerText = data.ext;
+            document.getElementById('targetCity').innerText = data.commune;
+            renderChart(data.nemours, data.ext);
+        }
+
+        function renderChart(nem, ext) {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            if (chartInstance) { chartInstance.destroy(); }
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Caserne Nemours', 'Centres Extérieurs'],
+                    datasets: [{
+                        label: 'Nombre d\'interventions',
+                        data: [nem, ext],
+                        backgroundColor: ['#e11d48', '#f59e0b'],
+                        borderRadius: 12,
+                        barThickness: 80
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                        x: { grid: { display: false }, ticks: { font: { size: 14, weight: 'bold' } } }
+                    }
+                }
+            });
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>

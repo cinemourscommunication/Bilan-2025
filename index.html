@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilan d'activités 2025 - Nemours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        .stat-card { transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: var(--target-width); }
+        }
+        .progress-fill { 
+            animation: slideIn 1.5s ease-out forwards; 
+            width: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+    <header class="hero-gradient text-white py-12 px-6 shadow-2xl">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <img src="logo.png" alt="Logo" class="h-24 w-auto object-contain bg-white/10 p-2 rounded-lg border border-white/20">
+                <div>
+                    <h1 class="text-6xl font-extrabold tracking-tight mb-2">Bilan d'activités 2025</h1>
+                    <p class="text-slate-400 text-lg uppercase tracking-widest font-semibold italic">Caserne de Nemours</p>
+                </div>
+            </div>
+            <div class="mt-8 md:mt-0">
+                <a href="bilan_par_commune_2025.html" class="inline-flex items-center px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl transition-colors duration-200 shadow-lg">
+                    <i class="fas fa-map-location-dot mr-2"></i>
+                    Interventions par commune
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto -mt-10 px-6 pb-20">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-center md:text-left">
+            <div class="stat-card bg-white p-8 rounded-3xl shadow-xl border-b-4 border-slate-800">
+                <div class="text-slate-400 font-bold mb-2 uppercase text-xs tracking-wider">Total Interventions</div>
+                <div class="text-5xl font-black text-slate-800">2693</div>
+            </div>
+            <div class="stat-card bg-white p-8 rounded-3xl shadow-xl border-b-4 border-rose-600">
+                <div class="text-rose-600 font-bold mb-2 uppercase text-xs tracking-wider">Secteur Nemours</div>
+                <div class="text-5xl font-black text-slate-800">2003</div>
+            </div>
+            <div class="stat-card bg-white p-8 rounded-3xl shadow-xl border-b-4 border-amber-500">
+                <div class="text-amber-600 font-bold mb-2 uppercase text-xs tracking-wider">Secteurs voisins</div>
+                <div class="text-5xl font-black text-slate-800">690</div>
+            </div>
+        </div>
+
+        <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-200 mb-8">
+            <h3 class="text-2xl font-bold mb-4 flex items-center text-slate-800">
+                <span class="bg-slate-800 text-white p-2 rounded-lg mr-4"><i class="fas fa-calendar-check"></i></span>
+                2025 en bref
+            </h3>
+            <p class="text-slate-600 leading-relaxed text-lg">
+                2025 a vu l'arrivée d'un nouveau chef de centre à Nemours, le LTN Lenoir. On peut noter cette année une baisse de l'activité opérationnelle qui s'explique par plusieurs facteurs. Tout d'abord, le départ de la V.R.M, véhicule du S.M.U.R Nemours qui avait réalisé 523 départs en 2024. Mais aussi la mise en place du nouveau logiciel d'alerte NEXSIS, qui redécoupe les secteurs d'interventions en fonction du temps estimé de trajet. Enfin, la mise en oeuvre d'un nouveau vecteur dans le sud Seine et Marne, le V.M.A.P, basé à Fontainebleau, et  qui deleste les centres de secours des interventions considérés non urgentes à l'appel
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-200">
+                <h3 class="text-2xl font-bold mb-10 flex items-center text-slate-800">
+                    <span class="bg-rose-600 text-white p-2 rounded-lg mr-4"><i class="fas fa-chart-bar"></i></span>
+                    Volume par nature
+                </h3>
+                
+                <div class="space-y-8">
+                    <div class="flex items-center space-x-6">
+                        <img src="suap.png" alt="SUAP" class="w-14 h-14 object-contain">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-slate-700">SUAP</span>
+                                <span class="font-black text-rose-600">2045</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-4">
+                                <div class="progress-fill bg-rose-600 h-4 rounded-full" style="--target-width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-6">
+                        <img src="incendie.png" alt="Incendie" class="w-14 h-14 object-contain">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-slate-700">Incendies</span>
+                                <span class="font-black text-orange-600">253</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-4">
+                                <div class="progress-fill bg-orange-500 h-4 rounded-full" style="--target-width: 15%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-6">
+                        <img src="routier.png" alt="Secours Routier" class="w-14 h-14 object-contain">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-slate-700">Secours Routier</span>
+                                <span class="font-black text-blue-600">268</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-4">
+                                <div class="progress-fill bg-blue-600 h-4 rounded-full" style="--target-width: 8%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-6">
+                        <img src="divers.png" alt="OD" class="w-14 h-14 object-contain">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-slate-700">Opérations Diverses</span>
+                                <span class="font-black text-slate-600">127</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-4">
+                                <div class="progress-fill bg-slate-500 h-4 rounded-full" style="--target-width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-200">
+                <h3 class="text-2xl font-bold mb-10 flex items-center text-slate-800">
+                    <span class="bg-slate-800 text-white p-2 rounded-lg mr-4"><i class="fas fa-users-cog"></i></span>
+                    Ressources Humaines
+                </h3>
+                
+                <div class="space-y-6">
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between group stat-card">
+                        <div class="flex items-center space-x-5">
+                            <div class="w-16 h-16 bg-rose-600 text-white rounded-2xl flex items-center justify-center font-black text-xl italic shadow-lg shadow-rose-200">SPP</div>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-lg">Professionnels</div>
+                                <div class="text-xs text-slate-400 uppercase font-bold tracking-widest">Sapeurs-Pompiers</div>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-black text-slate-800">33</div>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between group stat-card">
+                        <div class="flex items-center space-x-5">
+                            <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-xl italic shadow-lg shadow-blue-200">SPV</div>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-lg">Volontaires</div>
+                                <div class="text-xs text-slate-400 uppercase font-bold tracking-widest">Sapeurs-Pompiers</div>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-black text-slate-800">38</div>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between group stat-card">
+                        <div class="flex items-center space-x-5">
+                            <div class="w-16 h-16 bg-amber-500 text-white rounded-2xl flex items-center justify-center font-black text-xl italic shadow-lg shadow-amber-200">PATS</div>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-lg">Admin. & Tech.</div>
+                                <div class="text-xs text-slate-400 uppercase font-bold tracking-widest">Personnels Civils</div>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-black text-slate-800">02</div>
+                    </div>
+                </div>
+
+                <div class="mt-12 p-10 bg-slate-900 rounded-[2rem] text-white relative overflow-hidden shadow-2xl">
+                    <div class="relative z-10 flex justify-between items-end">
+                        <div>
+                            <div class="text-slate-400 text-xs uppercase font-black tracking-widest mb-2">Effectif Total Engagé</div>
+                            <div class="text-7xl font-black leading-none">73</div>
+                        </div>
+                        <div class="text-right pb-1">
+                            <span class="text-rose-600 font-black text-xl italic">NEMOURS 2025</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-shield-halved absolute -right-8 -bottom-8 text-white/5 text-[12rem]"></i>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
